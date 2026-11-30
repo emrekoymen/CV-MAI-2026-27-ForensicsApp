@@ -8,3 +8,4 @@ scikit-learn
 ultralytics
 tensorflow>=2.16
 umap-learn
+torch
