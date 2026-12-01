@@ -9,3 +9,4 @@ ultralytics
 transformers
 tensorflow>=2.16
 umap-learn
+torch

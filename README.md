@@ -83,6 +83,22 @@ in `~/.cache/huggingface`; later runs load it from there.
 - Optional, to work offline: save the model once into `models/clip-vit-base-patch32/` and the tool uses it:
   `python -c "from transformers import CLIPModel, CLIPProcessor as P; n='openai/clip-vit-base-patch32'; d='models/clip-vit-base-patch32'; CLIPModel.from_pretrained(n).save_pretrained(d); P.from_pretrained(n).save_pretrained(d)"`
 
+## Set 11 (U-Net segmentation) setup
+
+Needs `torch` (in `requirements.txt`). Nothing below is committed.
+
+- Copy the Set 11 `TrayDataset.zip` into `datasets/` and unzip it so the folders are
+  `datasets/TrayDataset/XTrain`, `yTrain`, `XTest`, `yTest`.
+- Train in Colab with `notebooks/set11_train_unet.ipynb` (self-contained; GPU runtime, upload `TrayDataset.zip`,
+  Run all). It downloads `set11_models.zip`; unzip it into `models/` so the file is `models/set11_models/tray_unet.pt`.
+  Locally the same training runs with `python -m forensics_app.tools.unet_model --epochs 30`. The checkpoint holds
+  the weights plus a passport with the classes, input size, training history and test Dice. The 43-class U-Net
+  (~1.9 M parameters) runs at the dataset's native 256×416 and trains with cross-entropy + Dice loss.
+- *Food segmentation (U-Net)*: shows the original image, the segmentation mask and the overlay, with a legend of
+  the classes found. For an image from `datasets/TrayDataset/X*/`, the ground-truth mask from `y*/` is shown too,
+  with the mean Dice, the food-vs-not-food Dice, pixel accuracy and the Dice of each food class.
+- *U-Net training passport*: training loss, validation Dice per epoch and test Dice per class.
+
 ## Useful commands
 
 ```
