@@ -6,6 +6,7 @@ matplotlib
 opencv-python>=4.8
 scikit-learn
 ultralytics
+transformers
 tensorflow>=2.16
 umap-learn
 torch
